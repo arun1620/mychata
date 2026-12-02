@@ -1,0 +1,462 @@
+{
+  "entities": {
+    "PrivateUser": {
+      "title": "PrivateUser",
+      "description": "Private user account record containing PII (email and phoneNumber) isolated from public queries.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "phoneNumber": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 120000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "phoneNumber", "displayName", "photoURL", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Publicly discoverable user profile without PII for contact search, DP rendering, and presence.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_.\\-]+$"
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 120000
+        },
+        "about": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "hasPhone": {
+          "type": "boolean"
+        },
+        "isOnline": {
+          "type": "boolean"
+        },
+        "isDiscoverable": {
+          "type": "boolean"
+        },
+        "lastSeen": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "handle", "photoURL", "about", "hasPhone", "isOnline", "isDiscoverable", "lastSeen", "updatedAt"]
+    },
+    "PhoneIndex": {
+      "title": "PhoneIndex",
+      "description": "Hashed mobile number lookup entry mapping SHA-256 phone hash to uid without exposing raw phone numbers.",
+      "type": "object",
+      "properties": {
+        "phoneHash": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["phoneHash", "uid", "updatedAt"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "Direct or group conversation room metadata.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["direct", "group"]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "avatarURL": {
+          "type": "string",
+          "maxLength": 120000
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "directKey": {
+          "type": "string",
+          "maxLength": 260
+        },
+        "memberUids": {
+          "type": "array"
+        },
+        "lastMessageText": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "lastMessageSenderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lastMessageSenderName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "lastMessageType": {
+          "type": "string",
+          "enum": ["text", "image", "audio", "system"]
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "name",
+        "avatarURL",
+        "createdBy",
+        "directKey",
+        "memberUids",
+        "lastMessageText",
+        "lastMessageSenderId",
+        "lastMessageSenderName",
+        "lastMessageType",
+        "lastMessageAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMember": {
+      "title": "ChatMember",
+      "description": "Membership and role record for a participant in a chat.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "member"]
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "role", "joinedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Individual chat message within a conversation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "senderPhoto": {
+          "type": "string",
+          "maxLength": 120000
+        },
+        "type": {
+          "type": "string",
+          "enum": ["text", "image", "audio", "system"]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "mediaData": {
+          "type": "string",
+          "maxLength": 550000
+        },
+        "mediaDuration": {
+          "type": "number"
+        },
+        "replyToId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "replyToSender": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "replyToText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "memberUids": {
+          "type": "array"
+        },
+        "readBy": {
+          "type": "array"
+        },
+        "reactions": {
+          "type": "object"
+        },
+        "edited": {
+          "type": "boolean"
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "chatId",
+        "senderId",
+        "senderName",
+        "senderPhoto",
+        "type",
+        "text",
+        "mediaData",
+        "mediaDuration",
+        "replyToId",
+        "replyToSender",
+        "replyToText",
+        "memberUids",
+        "readBy",
+        "reactions",
+        "edited",
+        "deleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TypingStatus": {
+      "title": "TypingStatus",
+      "description": "Ephemeral typing indicator for a chat participant.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "isTyping": {
+          "type": "boolean"
+        },
+        "memberUids": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "isTyping", "memberUids", "updatedAt"]
+    },
+    "UserChat": {
+      "title": "UserChat",
+      "description": "Per-user inbox entry for fast sorted chat list rendering and unread counts.",
+      "type": "object",
+      "properties": {
+        "chatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["direct", "group"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "avatarURL": {
+          "type": "string",
+          "maxLength": 120000
+        },
+        "peerUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lastMessageText": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "lastMessageSenderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "unreadCount": {
+          "type": "number"
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "muted": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "chatId",
+        "type",
+        "title",
+        "avatarURL",
+        "peerUid",
+        "lastMessageText",
+        "lastMessageSenderId",
+        "lastMessageAt",
+        "unreadCount",
+        "pinned",
+        "archived",
+        "muted",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PrivateUser" },
+      "description": "Private user PII (email, phoneNumber) accessible only to the owning user."
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Publicly discoverable profile directory without PII."
+    },
+    "/phoneIndex/{phoneHash}": {
+      "schema": { "$ref": "#/entities/PhoneIndex" },
+      "description": "One-way hashed phone number lookup index to find contacts without exposing raw phone numbers."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/Chat" },
+      "description": "Direct and group chat metadata rooms."
+    },
+    "/chats/{chatId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/ChatMember" },
+      "description": "Authoritative chat membership subcollection."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Real-time messages belonging to a chat."
+    },
+    "/chats/{chatId}/typing/{userId}": {
+      "schema": { "$ref": "#/entities/TypingStatus" },
+      "description": "Real-time typing indicator documents per chat participant."
+    },
+    "/userChats/{userId}/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/UserChat" },
+      "description": "Per-user chat inbox index with unread counts, pin, archive, and mute state."
+    }
+  }
+}

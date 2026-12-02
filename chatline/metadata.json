@@ -1,0 +1,6 @@
+{
+  "name": "ChatLine",
+  "description": "Real-time online WhatsApp-style messaging app with direct chats, group conversations, voice notes, image sharing, read receipts, and live presence.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

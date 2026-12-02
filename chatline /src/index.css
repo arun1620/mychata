@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle WhatsApp-inspired geometric chat canvas pattern */
+.chat-wallpaper-classic {
+  background-color: #EFEAE2;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239C9286' stroke-opacity='0.11' stroke-width='1.2'%3E%3Ccircle cx='18' cy='18' r='6'/%3E%3Cpath d='M54 14l8 8-8 8-8-8z'/%3E%3Cpath d='M16 56c4-4 10-4 14 0'/%3E%3Crect x='50' y='50' width='12' height='10' rx='3'/%3E%3Cpath d='M36 34h8M40 30v8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.dark .chat-wallpaper-classic {
+  background-color: #0B141A;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E9EDEF' stroke-opacity='0.045' stroke-width='1.2'%3E%3Ccircle cx='18' cy='18' r='6'/%3E%3Cpath d='M54 14l8 8-8 8-8-8z'/%3E%3Cpath d='M16 56c4-4 10-4 14 0'/%3E%3Crect x='50' y='50' width='12' height='10' rx='3'/%3E%3Cpath d='M36 34h8M40 30v8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.chat-wallpaper-minimal {
+  background-color: #F4F5F7;
+}
+
+.dark .chat-wallpaper-minimal {
+  background-color: #0E161B;
+}
+
+.chat-wallpaper-emerald {
+  background-color: #E7F3EE;
+  background-image: radial-gradient(rgba(0, 168, 132, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .chat-wallpaper-emerald {
+  background-color: #091A17;
+  background-image: radial-gradient(rgba(0, 168, 132, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Custom slim scrollbars */
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.4);
+}
